@@ -60,12 +60,11 @@ body {
     transition: opacity 720ms var(--motion-ease), transform 720ms var(--motion-ease);
     transition-delay: var(--reveal-delay, 0ms);
   }
-  html.motion-ready [data-reveal="title"] {
-    opacity: 0;
-    clip-path: inset(100% -0.1em -0.1em -0.1em);
-    transform: translateY(14px);
-    transition: clip-path 830ms var(--motion-ease), opacity 550ms ease, transform 830ms var(--motion-ease);
-    transition-delay: var(--reveal-delay, 0ms);
+  /* Los titulares permanecen legibles aunque no se active el observador. */
+  html.motion-ready [data-reveal="title"].is-visible {
+    animation: hero-rise 720ms var(--motion-ease) backwards;
+    animation-delay: var(--reveal-delay, 0ms);
+    clip-path: none;
   }
   html.motion-ready [data-reveal="image"] {
     opacity: 0;
