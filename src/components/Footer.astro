@@ -1,0 +1,213 @@
+---
+const whatsappNumber = (
+  import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? ""
+).replace(/\D/g, "");
+
+const contactEmail =
+  import.meta.env.PUBLIC_CONTACT_EMAIL ?? "";
+
+const whatsappMessage =
+  "Hola, me gustaría pedir una caja de naranjas de Finca Marbella.";
+
+const whatsappUrl = whatsappNumber
+  ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`
+  : null;
+
+const links = [
+  {
+    label: "Nuestras naranjas",
+    href: "#nuestras-naranjas",
+  },
+  {
+    label: "El huerto",
+    href: "#huerto",
+  },
+  {
+    label: "Envíos",
+    href: "#envios",
+  },
+];
+
+const year = new Date().getFullYear();
+---
+
+<footer id="contacto" class="bg-cream text-forest">
+
+  <!-- Final CTA -->
+  <div
+    class="container-page flex flex-col items-center pb-20 pt-24 text-center md:pb-28 md:pt-32"
+  >
+
+    <h2
+      class="max-w-[950px] text-[clamp(2.7rem,5vw,5.5rem)] font-bold leading-[1.08] tracking-[-0.035em]"
+      data-reveal="title"
+    >
+      ¿Te apetece una caja de
+      <br class="hidden sm:block" />
+      nuestras naranjas?
+    </h2>
+
+    <p
+      class="mt-6 max-w-[560px] text-[17px] leading-[1.6] text-sage-text md:text-[19px]" data-reveal="up" style="--reveal-delay: 100ms"
+    >
+      Escríbenos por WhatsApp y prepararemos tu pedido.
+    </p>
+
+    <a
+      href={whatsappUrl ?? "#pedidos"}
+      target={whatsappUrl ? "_blank" : undefined}
+      rel={whatsappUrl ? "noopener noreferrer" : undefined}
+      class="mt-10 inline-flex min-h-[52px] items-center justify-center gap-4 rounded-[5px] bg-orange px-10 py-4 text-[16px] font-semibold text-white transition-colors duration-200 hover:bg-orange-hover"
+    >
+      Hacer pedido
+
+      <span aria-hidden="true">
+        ↗
+      </span>
+    </a>
+
+  </div>
+
+  <!-- Footer information -->
+  <div class="container-page">
+
+    <div
+      class="grid gap-12 border-t border-forest/15 pb-20 pt-14 md:grid-cols-[1.6fr_0.8fr_0.8fr] md:gap-16 md:pt-16"
+    >
+
+      <!-- Brand -->
+      <div>
+
+        <a
+          href="#inicio"
+          class="inline-flex items-center gap-4"
+          aria-label="Finca Marbella, volver al inicio"
+        >
+          <img
+            src="/imagenes/simbolo-finca.webp"
+            alt=""
+            width="100"
+            height="65"
+            loading="lazy"
+            class="h-[55px] w-auto object-contain"
+          />
+
+          <span
+            class="text-[19px] font-bold tracking-[-0.02em]"
+          >
+            FINCA MARBELLA
+          </span>
+        </a>
+
+        <p
+          class="mt-5 text-[15px] leading-[1.7] text-sage-text"
+        >
+          Marxuquera Alta · Gandía
+          <br />
+          Valencia
+        </p>
+
+      </div>
+
+      <!-- Navigation -->
+      <div>
+
+        <h3
+          class="text-[17px] font-semibold"
+        >
+          Enlaces
+        </h3>
+
+        <nav
+          aria-label="Navegación del pie de página"
+          class="mt-6 flex flex-col items-start gap-3"
+        >
+          {
+            links.map((link) => (
+              <a
+                href={link.href}
+                class="text-[15px] text-sage-text transition-colors duration-200 hover:text-orange"
+              >
+                {link.label}
+              </a>
+            ))
+          }
+        </nav>
+
+      </div>
+
+      <!-- Contact -->
+      <div>
+
+        <h3
+          class="text-[17px] font-semibold"
+        >
+          Contacto
+        </h3>
+
+        <div class="mt-6 flex flex-col items-start gap-3">
+
+          {
+            whatsappUrl && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[15px] text-sage-text transition-colors duration-200 hover:text-orange"
+              >
+                {whatsappNumber.startsWith("34")
+                  ? `+34 ${whatsappNumber.slice(2)}`
+                  : `WhatsApp`}
+              </a>
+            )
+          }
+
+          {
+            contactEmail && (
+              <a
+                href={`mailto:${contactEmail}`}
+                class="break-all text-[15px] text-sage-text transition-colors duration-200 hover:text-orange"
+              >
+                {contactEmail}
+              </a>
+            )
+          }
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div
+      class="flex flex-col gap-4 pb-8 text-[13px] text-sage-text md:flex-row md:items-center md:justify-between"
+    >
+
+      <p>
+        © {year} Finca Marbella. Todos los derechos reservados.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-6">
+
+        <a
+          href="/aviso-legal"
+          class="transition-colors hover:text-forest"
+        >
+          Aviso legal
+        </a>
+
+        <a
+          href="/politica-de-privacidad"
+          class="transition-colors hover:text-forest"
+        >
+          Política de privacidad
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</footer>

@@ -1,0 +1,119 @@
+---
+import { orangeFormats } from "../data/products";
+
+const whatsappNumber = (
+  import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? ""
+).replace(/\D/g, "");
+
+function getOrderUrl(weight: number): string {
+  if (!whatsappNumber) return "#contacto";
+  const message = `Hola, me gustaría pedir una caja de ${weight} kg de naranjas Navelinas de Finca Marbella.`;
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+const formatPrice = (price: number) =>
+  new Intl.NumberFormat("es-ES", {
+    style: "currency",
+    currency: "EUR",
+  }).format(price);
+---
+
+<section
+  id="pedidos"
+  class="scroll-mt-24 bg-cream pb-20 pt-14 md:pb-28 md:pt-20 lg:pb-32 lg:pt-24"
+>
+  <!-- En Figma el módulo llega más cerca de los extremos que el contenedor general. -->
+  <div class="mx-auto w-full max-w-[1536px] px-5 sm:px-8 lg:px-[50px] 2xl:px-16">
+    <h2
+      class="mx-auto mb-10 max-w-[850px] text-center text-[clamp(2.7rem,5vw,4.8rem)] font-bold leading-[1.06] tracking-[-0.035em] text-forest md:mb-14 lg:mb-16"
+      data-reveal="title"
+    >
+      Dos tamaños,<br />
+      las mismas naranjas.
+    </h2>
+
+    <!-- Imagen ~51 % / información ~49 %, como en Figma. -->
+    <div
+      class="grid overflow-hidden rounded-xl bg-sage lg:min-h-[clamp(560px,52vw,748px)] lg:grid-cols-[50.8%_49.2%]"
+    >
+      <!-- La fotografía llega a los cuatro límites de su mitad. -->
+      <div
+        class="relative aspect-[4/3] min-h-[280px] sm:aspect-[5/4] lg:aspect-auto lg:min-h-0"
+        data-reveal="image"
+      >
+        <img
+          src="/imagenes/caja-navelinas-placeholder.webp"
+          alt="Caja de cartón con naranjas Navelinas recién recogidas"
+          class="absolute inset-0 h-full w-full object-cover object-center"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <!-- Sin tarjetas interiores: un único panel verde salvia. -->
+      <div
+        class="flex min-w-0 flex-col px-7 pb-9 pt-10 sm:px-10 lg:pb-[58px] lg:pl-[68px] lg:pr-[30px] lg:pt-[92px]"
+        data-reveal="up"
+        style="--reveal-delay: 120ms"
+      >
+        <!-- Cabecera comercial, en la zona superior. -->
+        <div>
+          <h3
+            class="text-[clamp(1.45rem,2.1vw,1.95rem)] font-bold leading-[1.2] tracking-[-0.02em] text-forest"
+          >
+            Navelinas de Marxuquera
+          </h3>
+          <p
+            class="mt-5 max-w-[540px] text-[16px] leading-[1.55] text-sage-text md:text-[18px] lg:text-[20px] lg:leading-[1.42]"
+          >
+            Naranjas de nuestro huerto, recién recolectadas,
+            sin ceras añadidas ni cámaras de conservación.
+            Escoge el tamaño de tu caja y disfruta de ellas en casa.
+          </p>
+        </div>
+
+        <!-- El selector queda anclado abajo, no pegado a la descripción. -->
+        <div class="mt-14 lg:mt-auto lg:pt-12">
+          <h4
+            class="border-b border-forest/50 pb-5 text-[18px] font-semibold text-forest lg:text-[21px]"
+          >
+            Elige tu caja
+          </h4>
+
+          <div>
+            {orangeFormats.map((product, index) => (
+              <div
+                class:list={[
+                  "grid min-h-[112px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 py-6 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-x-5 lg:min-h-[148px] lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-6 xl:grid-cols-[minmax(0,1fr)_auto_auto]",
+                  { "border-b border-forest/50": index !== orangeFormats.length - 1 },
+                ]}
+              >
+                <div class="min-w-0">
+                  <h5 class="text-[17px] font-medium leading-tight text-forest lg:text-[21px]">
+                    Caja de {product.weight} kg
+                  </h5>
+                  <p class="mt-1 text-[13px] leading-tight text-forest/80 lg:text-[16px]">
+                    {product.description}
+                  </p>
+                </div>
+
+                <span class="whitespace-nowrap text-[18px] font-medium text-forest lg:text-[22px]">
+                  {formatPrice(product.price)}
+                </span>
+
+                <a
+                  href={getOrderUrl(product.weight)}
+                  target={whatsappNumber ? "_blank" : undefined}
+                  rel={whatsappNumber ? "noopener noreferrer" : undefined}
+                  class="col-span-2 inline-flex min-h-[48px] items-center justify-center whitespace-nowrap rounded-[4px] bg-forest px-6 py-3 text-[15px] font-medium text-cream transition-colors duration-200 hover:bg-forest-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest sm:col-span-1 lg:col-span-2 lg:min-h-[64px] xl:col-span-1 lg:min-w-[175px] lg:px-7 lg:text-[19px]"
+                >
+                  Hacer pedido
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

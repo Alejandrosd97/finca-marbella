@@ -1,0 +1,84 @@
+<section
+  id="nuestras-naranjas"
+  class="relative isolate scroll-mt-20 overflow-hidden bg-cream pb-28 pt-12 md:pb-40 md:pt-20"
+>
+  <!--
+    Rama decorativa anclada al viewport, NO al contenedor.
+    Nace del lateral izquierdo y asciende hacia la derecha.
+    Conserva el gris salvia y la opacidad suave del resto de ramas.
+  -->
+  <img
+    src="/ilustraciones/rama-horizontal-izquierda-diagonal.svg"
+    alt=""
+    aria-hidden="true"
+    width="1350"
+    height="610"
+    loading="lazy"
+    class="pointer-events-none absolute left-0 top-[150px] z-0 hidden w-[700px] max-w-none select-none opacity-[0.55] md:block lg:top-[155px] lg:w-[clamp(850px,68vw,1080px)]"
+  />
+
+  <div class="container-page relative z-10">
+    <!-- Section title -->
+    <h2
+      class="text-[clamp(2.8rem,5.4vw,5.5rem)] font-bold leading-[1.05] tracking-[-0.035em] text-forest"
+      data-reveal="title"
+    >
+      Nuestras naranjas
+    </h2>
+
+    <!-- Image on the right; botanical branch is anchored to the viewport above. -->
+    <div class="mt-7 grid items-start gap-12 lg:mt-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
+      <div class="min-w-0">
+        <!-- Reserve visual space below heading without anchoring the branch to the text column -->
+        <div aria-hidden="true" class="hidden md:block md:h-[225px] lg:h-[330px]"></div>
+
+        <!-- Narrative -->
+        <div
+          class="relative z-10 max-w-[600px] space-y-6 text-[17px] leading-[1.6] text-sage-text md:text-[19px]"
+          data-reveal="up"
+          style="--reveal-delay: 100ms"
+        >
+          <p>
+            En Marxuquera Alta, a las afueras de Gandía,
+            los naranjos forman parte del paisaje.
+            Entre caminos de tierra, campos de cultivo
+            y las montañas de la Safor se encuentra
+            Finca Marbella, el huerto donde cultivamos
+            nuestras naranjas Navelinas.
+          </p>
+
+          <p>
+            Durante todo el año cuidamos los árboles
+            y seguimos el crecimiento de la fruta.
+            Cada temporada es diferente y el tiempo
+            marca su propio ritmo. Esperamos a que
+            las naranjas alcancen su punto de maduración
+            antes de recogerlas y preparar nuestros pedidos.
+          </p>
+
+          <p>
+            Nos gusta que quienes compran nuestras
+            naranjas sepan de dónde vienen: de un huerto
+            concreto, en Marxuquera, y del trabajo
+            de quienes lo cuidan.
+          </p>
+        </div>
+      </div>
+
+      <!-- Real photograph: unchanged -->
+      <div
+        class="overflow-hidden rounded-[10px]"
+        data-reveal="image"
+        style="--reveal-delay: 140ms"
+      >
+        <img
+          src="/imagenes/naranjal-cajas-reales.webp"
+          alt="Cajas de naranjas recién recolectadas ante los naranjales y las montañas de Marxuquera"
+          loading="lazy"
+          decoding="async"
+          class="aspect-[4/5] w-full object-cover object-center max-lg:aspect-[4/3]"
+        />
+      </div>
+    </div>
+  </div>
+</section>

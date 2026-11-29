@@ -1,0 +1,57 @@
+---
+const links = [
+  { label: "Nuestras naranjas", href: "#nuestras-naranjas" },
+  { label: "El huerto", href: "#huerto" },
+  { label: "Envíos", href: "#envios" },
+];
+---
+
+<header class="relative z-30 bg-cream">
+  <nav
+    class="container-page flex h-[100px] items-center justify-between gap-6 md:h-[116px]"
+    aria-label="Navegación principal"
+  >
+    <!-- Logo -->
+    <a
+      href="#inicio"
+      class="flex shrink-0 items-center gap-4"
+      aria-label="Finca Marbella, volver al inicio"
+    >
+      <img
+        src="/imagenes/simbolo-finca.webp"
+        alt=""
+        class="h-[45px] w-auto object-contain md:h-[58px]"
+        width="90"
+        height="60"
+      />
+
+      <span
+        class="text-[15px] font-bold tracking-[-0.02em] text-forest md:text-[21px]"
+      >
+        FINCA MARBELLA
+      </span>
+    </a>
+
+    <!-- Desktop navigation -->
+    <div class="hidden items-center gap-10 md:flex">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class="text-[16px] font-medium text-forest transition-opacity duration-200 hover:opacity-60"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <!-- Mobile CTA -->
+    <a
+      href="#pedidos"
+      class="rounded-md bg-forest px-4 py-3 text-xs font-semibold text-cream transition-colors hover:bg-forest-hover md:hidden"
+    >
+      Hacer pedido
+    </a>
+  </nav>
+</header>

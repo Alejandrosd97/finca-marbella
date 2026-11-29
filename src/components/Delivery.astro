@@ -1,0 +1,64 @@
+---
+import { getWhatsAppUrl } from "../data/site";
+
+const whatsappUrl = getWhatsAppUrl(
+  "Hola, quería saber si repartís naranjas en mi localidad."
+);
+---
+
+<section
+  id="reparto"
+  class="scroll-mt-24 bg-sage py-24 md:py-36"
+>
+  <div class="container-page">
+
+    <div
+      class="grid items-end gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24"
+    >
+      <!-- Headline -->
+      <div>
+        <h2
+          class="display-title max-w-3xl text-[clamp(3.5rem,6.5vw,7.5rem)]"
+        >
+          De la Safor,
+          <br />
+          a tu casa.
+        </h2>
+      </div>
+
+      <!-- Description -->
+      <div class="max-w-lg">
+        <p
+          class="text-lg leading-[1.8] md:text-xl"
+        >
+          Nuestro huerto está en la Safor y repartimos
+          personalmente las naranjas por las
+          localidades cercanas.
+        </p>
+
+        <p
+          class="mt-6 text-base leading-[1.8] text-ink/65"
+        >
+          Si vives por la zona, escríbenos.
+          Te diremos si podemos llevarte una caja
+          y acordaremos contigo el día de entrega.
+        </p>
+
+        {
+          whatsappUrl && (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-9 inline-flex items-center gap-3 font-medium text-pine transition-opacity hover:opacity-65"
+            >
+              Consultar zona de reparto
+              <span aria-hidden="true">↗</span>
+            </a>
+          )
+        }
+      </div>
+    </div>
+
+  </div>
+</section>

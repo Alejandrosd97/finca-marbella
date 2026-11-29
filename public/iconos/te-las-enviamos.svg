@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="#F5F3EC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<title>Te las enviamos a casa</title>
+  <path d="M11 26H57V65H45M23 65H11V26"/>
+  <path d="M57 41H73L85 54V65H79M59 65H57"/>
+  <path d="M73 41V54H85"/>
+  
+  <circle cx="34" cy="66" r="10" fill="none"/>
+  <circle cx="69" cy="66" r="10" fill="none"/>
+  <path d="M3 40H9M3 52H9"/>
+</svg>

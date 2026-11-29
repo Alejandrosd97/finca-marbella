@@ -1,0 +1,61 @@
+---
+import "../styles/global.css";
+
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import NuestrasNaranjas from "../components/NuestrasNaranjas.astro";
+import Products from "../components/Products.astro";
+import Proceso from "../components/Proceso.astro";
+import Filosofia from "../components/Filosofia.astro";
+import Envio from "../components/Envio.astro";
+import Footer from "../components/Footer.astro";
+import Motion from "../components/Motion.astro";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta
+      name="description"
+      content="Naranjas Navelinas cultivadas en Marxuquera Alta, Gandía. Recién recolectadas y enviadas directamente a tu casa, con transporte incluido."
+    />
+
+    <meta name="theme-color" content="#F4F0E6" />
+
+    <Motion />
+
+    <title>
+      Finca Marbella | Del árbol a tu puerta
+    </title>
+
+  <!-- Favicon -->
+  <link
+    rel="icon"
+    type="image/webp"
+    href="/imagenes/simbolo-finca.webp"
+  />
+
+  </head>
+
+  <body>
+    <Header />
+
+    <main>
+      <Hero />
+      <NuestrasNaranjas />
+      <Products />
+      <Proceso />
+      <Filosofia />
+      <Envio />
+    </main>
+
+    <Footer />
+  </body>
+</html>

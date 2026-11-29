@@ -1,0 +1,107 @@
+@import url("https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Kaushan+Script&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-sans: "Cabin", sans-serif;
+  --font-script: "Kaushan Script", cursive;
+
+  /* Colors */
+  --color-cream: #F4F0E6;
+  --color-forest: #183C30;
+  --color-sage: #DCE5C7;
+  --color-sage-text: #4F6854;
+  --color-orange: #C87B40;
+  --color-orange-hover: #B46F3A;
+  --color-forest-hover: #15362B;
+  --color-cream-hover: #E8E4DA;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-forest);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.container-page {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 6rem);
+}
+
+.decorative-branch {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+/* Animaciones suaves y accesibles; las ramas quedan estáticas. */
+:root { --motion-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready [data-reveal="up"] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 720ms var(--motion-ease), transform 720ms var(--motion-ease);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  html.motion-ready [data-reveal="title"] {
+    opacity: 0;
+    clip-path: inset(100% -0.1em -0.1em -0.1em);
+    transform: translateY(14px);
+    transition: clip-path 830ms var(--motion-ease), opacity 550ms ease, transform 830ms var(--motion-ease);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  html.motion-ready [data-reveal="image"] {
+    opacity: 0;
+    clip-path: inset(0 0 14% 0);
+    transform: translateY(14px);
+    transition: opacity 850ms var(--motion-ease), clip-path 850ms var(--motion-ease), transform 850ms var(--motion-ease);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  html.motion-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(-0.1em -0.1em -0.1em -0.1em);
+  }
+  html.motion-ready [data-hero="write"] {
+    animation: hero-write 900ms var(--motion-ease) both;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+  html.motion-ready [data-hero="rise"] {
+    animation: hero-rise 720ms var(--motion-ease) both;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+  html.motion-ready [data-hero="image"] {
+    animation: hero-image 1000ms var(--motion-ease) both;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+}
+
+@keyframes hero-write {
+  from { opacity: 0; clip-path: inset(100% -0.1em -0.1em -0.1em); transform: translateY(14px); }
+  to { opacity: 1; clip-path: inset(-0.1em -0.1em -0.1em -0.1em); transform: translateY(0); }
+}
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-image {
+  from { opacity: 0; transform: translateY(24px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
