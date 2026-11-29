@@ -8,13 +8,13 @@ const links = [
 
 <header class="relative z-30 bg-cream">
   <nav
-    class="container-page flex h-[100px] items-center justify-between gap-6 md:h-[116px]"
+    class="container-page flex h-[100px] items-center justify-between gap-2 md:h-[116px] md:gap-6"
     aria-label="Navegación principal"
   >
     <!-- Logo -->
     <a
       href="#inicio"
-      class="flex shrink-0 items-center gap-4"
+      class="flex shrink-0 items-center gap-1.5 md:gap-4"
       aria-label="Finca Marbella, volver al inicio"
     >
       <img
@@ -26,7 +26,7 @@ const links = [
       />
 
       <span
-        class="text-[15px] font-bold tracking-[-0.02em] text-forest md:text-[21px]"
+        class="text-[12px] font-bold tracking-[-0.02em] text-forest md:text-[21px]"
       >
         FINCA MARBELLA
       </span>
@@ -46,12 +46,59 @@ const links = [
       }
     </div>
 
-    <!-- Mobile CTA -->
-    <a
-      href="#pedidos"
-      class="rounded-md bg-forest px-4 py-3 text-xs font-semibold text-cream transition-colors hover:bg-forest-hover md:hidden"
-    >
-      Hacer pedido
-    </a>
+    <!-- Mobile navigation -->
+    <details id="mobile-navigation" class="group md:hidden">
+      <summary
+        class="flex h-12 w-12 cursor-pointer list-none items-center justify-center rounded-[4px] text-forest transition-colors hover:bg-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest [&::-webkit-details-marker]:hidden"
+        aria-label="Menú de navegación"
+      >
+        <svg class="h-6 w-6 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg class="hidden h-6 w-6 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12M6 18 18 6" />
+        </svg>
+      </summary>
+      <div class="absolute inset-x-0 top-full border-t border-forest/10 bg-cream shadow-lg">
+        <div class="container-page flex flex-col py-4">
+          {[...links, { label: "Hacer pedido", href: "#pedidos" }].map((link) => (
+            <a
+              href={link.href}
+              class="rounded-[4px] px-3 py-3 text-[17px] font-medium text-forest transition-colors hover:bg-sage focus-visible:outline-2 focus-visible:outline-forest"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </details>
   </nav>
 </header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>("#mobile-navigation");
+  const toggle = menu?.querySelector("summary");
+
+  menu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      menu.open = false;
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) {
+      menu.open = false;
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu?.open) {
+      menu.open = false;
+      toggle?.focus();
+    }
+  });
+
+  window.matchMedia("(min-width: 48rem)").addEventListener("change", () => {
+    if (menu) menu.open = false;
+  });
+</script>
